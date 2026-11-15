@@ -31,9 +31,9 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Zoth Bot Desktop Companion",
-        "url": "https://zoth-bot.netlify.app/",
+        "url": "https://zoth.nullai.tech/tools/zoth-bot",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, ZothOS, Web",
         "description": "Local-first always-on 3D WebGL desk companion for Zoth OS featuring multi-harness neural engine, Security Ring authority, and 152 MCP servers.",
@@ -44,7 +44,7 @@
         },
         "creator": {
           "@type": "Organization",
-          "name": "1nc0gn30 • NullAI",
+          "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
           "url": "https://nullai.tech"
         }
       },
@@ -72,7 +72,7 @@
             "name": "Is Zoth Bot free and open-access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, 100% free and open-access with zero paywalls. You can support the project via Stripe Buy Us a Coffee or Solana tip."
+              "text": "Yes, 100% free and open-access with zero paywalls. Optional support is accepted via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) and the Solana tip address GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK."
             }
           }
         ]
@@ -121,7 +121,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
     }
-    .badge-open { color: var(--emerald); font-weight: 800; }
+    .badge-open { background: #065F46; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-weight: 800; }
     .btn-gold {
       background: var(--gold);
       color: #08080B;
@@ -138,9 +138,9 @@
     }
     .btn-gold:hover { filter: brightness(1.15); }
     .btn-sol {
-      background: rgba(20,241,149,0.12);
-      color: #14F195;
-      border: 1px solid rgba(20,241,149,0.45);
+      background: #047857;
+      color: #FFFFFF;
+      border: 1px solid #10B981;
       padding: 6px 14px;
       border-radius: 6px;
       font-weight: 800;
@@ -410,12 +410,15 @@
 <body>
 
   <!-- Support Bar -->
-  <div class="support-bar">
+  <div id="zoth-coffee-support-bar" class="support-bar">
     <span class="badge-open">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
     <span>Zoth Bot Daemon: <code>:8146</code></span>
     <a class="btn-gold" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">
       ☕ Buy Us a Coffee (Stripe)
     </a>
+    <button type="button" class="btn-sol" onclick="navigator.clipboard&&navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ Copied: GG2eQbVh...dXoK';" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">
+      ◎ Solana Tip: GG2eQbVh...dXoK
+    </button>
     <button id="themeToggleBtn" type="button" class="btn-sol" onclick="toggleLightDarkTheme()">
       ☀️ Light Mode
     </button>
@@ -517,12 +520,14 @@
     <!-- Footer -->
     <footer>
       <div>
-        Engineered by <strong>1nc0gn30 (@1nc0gn30) • NullAI Platform</strong>
+        Engineered by <strong>Neal Frazier Tech (@1nc0gn30) • NullAI Platform</strong>
       </div>
       <div>
         <a href="https://github.com/1nc0gn30/zoth-bot" target="_blank" rel="noopener noreferrer">GitHub: zoth-bot</a> ·
+        <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a> ·
         <a href="https://zoth.nullai.tech" target="_blank" rel="noopener noreferrer">Zoth Studio</a> ·
-        <a href="https://zothos.nullai.tech" target="_blank" rel="noopener noreferrer">ZothOS</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a> ·
+        <span>Solana: <code>GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code></span>
       </div>
     </footer>
   </main>

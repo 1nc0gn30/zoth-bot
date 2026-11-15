@@ -122,8 +122,10 @@ python3 -m pytest -q
 
 ## Support
 
-Zoth Bot is 100% free and open-source with zero paywalls or feature gates. Optional support: [Buy Us a Coffee via Stripe](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X).
+Zoth Bot is 100% free and open-source with zero paywalls or feature gates. Optional support:
+- [Buy Us a Coffee via Stripe](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
+- **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
 ## License
 
-Released under the [MIT License](LICENSE). Engineered by [1nc0gn30](https://1nc0gn30.si) (`@1nc0gn30`) and [NullAI](https://nullai.tech).
+Released under the [MIT License](LICENSE). Engineered by **Neal Frazier Tech (@1nc0gn30) • NullAI Platform** · [GitHub (zoth-bot)](https://github.com/1nc0gn30/zoth-bot) · [NullAI Platform](https://nullai.tech).
