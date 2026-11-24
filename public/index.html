@@ -416,7 +416,7 @@
     <a class="btn-gold" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">
       ☕ Buy Us a Coffee (Stripe)
     </a>
-    <button type="button" class="btn-sol" onclick="navigator.clipboard&&navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ Copied: GG2eQbVh...dXoK';" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">
+    <button type="button" class="btn-sol" onclick="navigator.clipboard?.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK')?.catch(()=>{});this.textContent='✓ Copied: GG2eQbVh...dXoK';" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">
       ◎ Solana Tip: GG2eQbVh...dXoK
     </button>
     <button id="themeToggleBtn" type="button" class="btn-sol" onclick="toggleLightDarkTheme()">
@@ -511,7 +511,7 @@
         </div>
         <div style="display:flex; gap:10px;">
           <button type="button" class="btn-gold" onclick="dispatchPrompt()">Synthesize Turn ⚡</button>
-          <button type="button" class="btn-sol" onclick="navigator.clipboard.writeText(document.getElementById('cliOut').textContent)">Copy Output</button>
+          <button type="button" class="btn-sol" onclick="navigator.clipboard?.writeText(document.getElementById('cliOut').textContent)?.catch(()=>{})">Copy Output</button>
         </div>
         <pre id="cliOut">[ZOTH-BOT ENCLAVE] Ready. Summon hotkey: Ctrl+Shift+Space or Super+Shift+Z.</pre>
       </div>
