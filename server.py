@@ -9,6 +9,7 @@ import http.server
 import json
 import os
 import sys
+import urllib.parse
 from pathlib import Path
 
 DEFAULT_PORT = 8146
@@ -35,6 +36,8 @@ class ZothBotHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
 
     def do_GET(self):
+        if not self._guard_host():
+            return
         clean_path = self.path.split("?")[0].rstrip("/")
         if clean_path in ("/health", "/api/health"):
             self._send_json({
@@ -109,12 +112,47 @@ class ZothBotHandler(http.server.SimpleHTTPRequestHandler):
 
         super().do_GET()
 
+    # Neutral banner (no interpreter fingerprint).
+    server_version = "ZothBot"
+    sys_version = ""
+
+    def _guard_host(self):
+        host = (self.headers.get("Host") or "").split(":")[0].strip("[]").lower()
+        if host in ("127.0.0.1", "localhost", "::1") or host.endswith(".zoth"):
+            return True
+        self._send_json({"ok": False, "error": "forbidden"}, code=403)
+        return False
+
+    def _cors_headers(self):
+        origin = self.headers.get("Origin") or ""
+        try:
+            host = urllib.parse.urlparse(origin).hostname or ""
+        except Exception:
+            host = ""
+        if host in ("127.0.0.1", "localhost", "::1") or host.endswith(".zoth"):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+
+    def _security_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+
+    _hardened = False
+
+    def end_headers(self):
+        if not self._hardened:
+            self._security_headers()
+        self._hardened = False
+        super().end_headers()
+
     def _send_json(self, data, code=200):
         body = json.dumps(data, indent=2).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self._cors_headers()
+        self._security_headers()
+        self._hardened = True
         self.end_headers()
         self.wfile.write(body)
 
