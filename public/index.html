@@ -501,6 +501,7 @@
           <button type="button" class="harness-chip" onclick="selectHarness('grok', 'xAI GROK CLI')">xAI Grok</button>
           <button type="button" class="harness-chip" onclick="selectHarness('ollama', 'LOCAL OLLAMA')">Local Ollama</button>
           <button type="button" class="harness-chip" onclick="selectHarness('copilot', 'HERMES COPILOT')">Copilot</button>
+          <button type="button" class="harness-chip" id="btn-copy-ring" title="Copy shareable ring view link" style="border-style:dashed">⧉ Copy Ring Link</button>
         </div>
 
         <div>
@@ -532,6 +533,7 @@
     </footer>
   </main>
 
+  <script src="zothbot_share.js"></script>
   <script>
     // -------------------------------------------------------------------------
     // 1. Astrolabe & Stardust Kinetic Canvas Simulation
@@ -691,6 +693,60 @@
         `✔ AST Parsed · 152 MCP Servers Queried · Zero Cloud Egress\n` +
         `✔ Response: [Desk Companion Active] Ring ${activeRing} (${activeRingName}) approved action at ${new Date().toLocaleTimeString()}.`;
     }
+
+    // Shareable ring view links (?ring=&harness=). Prefill only — pure client-side view state.
+    function buildRingLink() {
+      const q = (typeof ZothBotShare !== 'undefined') ? ZothBotShare.buildBotQuery({
+        ring: (typeof activeRing !== 'undefined') ? activeRing : 0,
+        harness: (typeof activeHarness !== 'undefined') ? activeHarness : 'hermes'
+      }) : '';
+      return window.location.origin + window.location.pathname + q;
+    }
+    function applyRingViewFromURL() {
+      if (window.__ringViewConsumed || typeof ZothBotShare === 'undefined') return;
+      window.__ringViewConsumed = true;
+      const v = ZothBotShare.parseBotView(window.location.search || '');
+      if (!v) return;
+      if (typeof v.ring === 'number') {
+        const names = (ZothBotShare.RINGS || {});
+        selectRing(v.ring, names[v.ring] || ('RING ' + v.ring));
+      }
+      if (v.harness) {
+        const labels = (ZothBotShare.HARNESSES || {});
+        selectHarness(v.harness, labels[v.harness] || v.harness);
+      }
+    }
+    function fallbackCopyRingLink(link, done) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = link;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { /* clipboard unavailable; link still built */ }
+      if (done) done();
+    }
+    const btnCopyRing = document.getElementById('btn-copy-ring');
+    if (btnCopyRing) {
+      btnCopyRing.addEventListener('click', () => {
+        const link = buildRingLink();
+        const done = () => {
+          const orig = btnCopyRing.textContent;
+          btnCopyRing.textContent = '✓ Ring link copied';
+          setTimeout(() => { btnCopyRing.textContent = orig; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done).catch(() => fallbackCopyRingLink(link, done));
+        } else {
+          fallbackCopyRingLink(link, done);
+        }
+      });
+    }
+    try { applyRingViewFromURL(); } catch (e) { /* default ring/harness already selected */ }
   </script>
   
 
